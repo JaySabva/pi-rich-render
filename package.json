@@ -1,0 +1,43 @@
+{
+  "name": "pi-rich-render",
+  "version": "0.1.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JaySabva/pi-config.git"
+  },
+  "homepage": "https://github.com/JaySabva/pi-config#readme",
+  "bugs": {
+    "url": "https://github.com/JaySabva/pi-config/issues"
+  },
+  "description": "Display-only Markdown, code panels, tables, callouts and terminal diagrams for Pi.",
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "files": [
+    "index.ts", "adapter.mjs", "renderer.mjs", "tables.mjs", "diagrams.mjs",
+    "preview.mjs", "screen.mjs", "copy.mjs", "terminal-safety.mjs", "README.md", "THIRD_PARTY_NOTICES.md", "RELEASE_CHECKLIST.md"
+  ],
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "lovely-mermaid": "0.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@xterm/headless": "5.5.0",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": { "optional": true },
+    "@earendil-works/pi-tui": { "optional": true }
+  }
+}
