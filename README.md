@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@jaysabva/pi-rich-render"><img src="https://img.shields.io/npm/v/@jaysabva/pi-rich-render" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-438778" alt="MIT license"></a>
+  <a href="https://github.com/JaySabva/pi-rich-render/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-438778" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Node.js-22.19%2B-339933" alt="Node.js 22.19 or newer">
 </p>
 
@@ -66,7 +66,7 @@ Rich Render filters terminal control sequences in decorated assistant text, reta
 
 ## Troubleshooting
 
-- **The extension does not load:** Check `node --version`, your Pi version and the output of `/rich-render status`. Restart Pi after installation.
+- **The extension does not load:** Check `node --version` and your Pi version, then restart Pi. If the command is available, run `/rich-render status` for details.
 - **Output looks different after a Pi upgrade:** Private Pi interfaces can change. Check for an updated extension and use `/rich-render off` if needed.
 - **Diagrams show as code:** Some Mermaid syntax, incomplete diagrams or narrow terminals fall back to the source. Pi's own Mermaid setting can also affect rendering.
 - **The clipboard command fails:** Check that Pi's clipboard helper works in your terminal environment. The command reports clipboard errors in Pi.
@@ -76,8 +76,8 @@ Report reproducible problems through [GitHub Issues](https://github.com/JaySabva
 
 ## Contributing
 
-Bug reports, documentation improvements and fixes are welcome. For a source checkout, install dependencies with `npm ci --ignore-scripts --omit=peer`, then run `npm run check` and `npm test`. The checks require the Pi host packages: set `PI_RICH_RENDER_HOST` to a `node_modules` directory containing both `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`, or use a supported local Pi installation. See the [release checklist](RELEASE_CHECKLIST.md) for maintainer checks.
+Bug reports, documentation improvements and fixes are welcome. For a source checkout, install dependencies with `npm ci --ignore-scripts --omit=peer`, then run `npm run check` and `npm test`. The checks require the Pi host packages: set `PI_RICH_RENDER_HOST` to a `node_modules` directory containing both `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`, or use a supported local Pi installation. See the [release checklist](https://github.com/JaySabva/pi-rich-render/blob/main/RELEASE_CHECKLIST.md) for maintainer checks.
 
 ## License and credits
 
-[MIT](LICENSE) © 2026 Jay Sabva. Rich Render uses [lovely-mermaid](https://github.com/xl0/lovely-mermaid) for terminal diagrams. See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency licensing.
+[MIT](https://github.com/JaySabva/pi-rich-render/blob/main/LICENSE) © 2026 Jay Sabva. Rich Render uses [lovely-mermaid](https://github.com/xl0/lovely-mermaid) for terminal diagrams. See [third-party notices](https://github.com/JaySabva/pi-rich-render/blob/main/THIRD_PARTY_NOTICES.md) for dependency licensing.
