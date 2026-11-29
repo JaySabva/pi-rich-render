@@ -21,7 +21,6 @@ jobs:
           - { os: windows-latest, node: '24' }
     runs-on: ${{ matrix.os }}
     env:
-      PI_RICH_RENDER_HOST: ${{ runner.temp }}/pi-rich-render-host/node_modules
       PI_OFFLINE: '1'
     defaults:
       run:
@@ -37,6 +36,8 @@ jobs:
       - run: npm ci --ignore-scripts --omit=peer --no-audit --no-fund
       - name: Install the pinned test host without lifecycle scripts
         run: npm install --prefix "${{ runner.temp }}/pi-rich-render-host" --ignore-scripts --no-audit --no-fund --save-exact @earendil-works/pi-coding-agent@1.7.0 @earendil-works/pi-tui@1.7.0
+      - name: Set Pi test host
+        run: echo "PI_RICH_RENDER_HOST=$RUNNER_TEMP/pi-rich-render-host/node_modules" >> "$GITHUB_ENV"
       - run: npm run check
       - run: npm test
       - run: npm pack --dry-run --ignore-scripts

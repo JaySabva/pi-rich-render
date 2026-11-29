@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      PI_RICH_RENDER_HOST: ${{ runner.temp }}/pi-rich-render-host/node_modules
       PI_OFFLINE: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -26,6 +25,8 @@ jobs:
       - run: npm ci --ignore-scripts --omit=peer --no-audit --no-fund
       - name: Install the pinned test host
         run: npm install --prefix "$RUNNER_TEMP/pi-rich-render-host" --ignore-scripts --no-audit --no-fund --save-exact @earendil-works/pi-coding-agent@1.7.0 @earendil-works/pi-tui@1.7.0
+      - name: Set Pi test host
+        run: echo "PI_RICH_RENDER_HOST=$RUNNER_TEMP/pi-rich-render-host/node_modules" >> "$GITHUB_ENV"
       - run: npm run check
       - run: npm test
       - run: npm publish --access public --ignore-scripts
