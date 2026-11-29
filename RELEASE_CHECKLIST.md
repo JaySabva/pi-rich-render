@@ -1,14 +1,12 @@
 # Release checklist
 
-The package remains `private: true` to prevent accidental npm publication. This is deliberate, not a completed public release.
+Use this checklist for each npm release. Record release-specific results in the release or pull request.
 
-## Maintainer decisions
+## Release preparation
 
-- [ ] Confirm the public project/package name and ownership.
-- [ ] Select a license for the original code; add `LICENSE` and the corresponding SPDX `license` field.
-- [ ] Configure the repository/homepage, maintainers and a private security-reporting channel.
-- [ ] Review `THIRD_PARTY_NOTICES.md` and dependency licenses for the intended distribution.
-- [ ] Only after release approval, remove `private: true` and update the publication guard in `test/package.test.mjs`.
+- [ ] Confirm the version and package metadata.
+- [ ] Review `THIRD_PARTY_NOTICES.md` and dependency licenses.
+- [ ] Publish the reviewed version using an authorized npm publishing method.
 
 ## Automated checks
 

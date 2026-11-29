@@ -24,6 +24,7 @@ it('packages all local runtime imports without tests, developer tools or host du
     assert.equal(manifest.dependencies[name], undefined);
     assert.equal(manifest.peerDependenciesMeta[name].optional, true);
   }
-  assert.equal(manifest.name, 'pi-rich-render');
-  assert.equal(manifest.private, true, 'keep accidental npm publication blocked until release approval');
+  assert.equal(manifest.name, '@jaysabva/pi-rich-render');
+  assert.equal(manifest.license, 'MIT');
+  assert.equal(manifest.publishConfig.access, 'public');
 });

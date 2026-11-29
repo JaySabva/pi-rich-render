@@ -13,4 +13,4 @@
 - **TypeScript** and **@types/node** are used for development checks. See their package licenses.
 - **@xterm/headless** — MIT; source: <https://github.com/xtermjs/xterm.js>. Used only for in-memory terminal regression tests, not at runtime.
 
-These notices do not select a license for the extension's original code. The maintainer must choose and add that license before an open-source release.
+The extension's original code is licensed under the MIT license; see [LICENSE](LICENSE).

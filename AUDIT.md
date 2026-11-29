@@ -1,8 +1,10 @@
-# Pre-release audit
+# Historical pre-release audit
+
+This document records a point-in-time audit, not the current release status. Package metadata and release decisions have changed since this review.
 
 ## Outcome
 
-Verified defects were fixed and regression-tested. This is a pre-release implementation, not a claim that the code is free of all bugs. Publication remains blocked by `private: true` pending a license decision and release approval.
+Verified defects were fixed and regression-tested. This is a pre-release implementation, not a claim that the code is free of all bugs. At the time of this audit, publication was blocked pending licensing and release decisions.
 
 Scope: this extension and its packaging, tested against stock Pi 1.7.0 on macOS arm64 with Node 26.13.0. Managed Pi source files, permissions, search settings and stored sessions were not modified.
 
@@ -16,7 +18,7 @@ Scope: this extension and its packaging, tested against stock Pi 1.7.0 on macOS 
 | Pending commands outlived their session | A stale picker could open an obsolete preview or initiate an unintended clipboard operation. | Added generation guards, TUI-only access and guarded deferred diagnostics. In-flight clipboard requests cannot be cancelled after they have started; late notifications are suppressed. |
 | Preview was not bounded/scrollable | Tall examples were difficult to inspect on small terminals. | Added a native ScrollView viewport, resize clamping, configurable navigation, wheel handling and close-key idempotence. Ctrl+J navigation follows native SelectList precedence over its LF/Enter alias. |
 | Developer checks depended on managed-home metadata | An explicit host override was insufficient for developers without a managed installation. | Added portable host resolution, independent override tests and a TypeScript CLI-based checker. |
-| Release packaging lacked explicit controls | Missing release/licensing decisions and no reviewed artifact boundary. | Added a publish-file allowlist, package graph checks, dependency notices, release checklist and a pinned/read-only CI workflow. Publication remains disabled. |
+| Release packaging lacked explicit controls | Missing release/licensing decisions and no reviewed artifact boundary. | Added a publish-file allowlist, package graph checks, dependency notices, release checklist and a pinned/read-only CI workflow. At the time, publication remained disabled. |
 
 Original response objects and exact transformer input are preserved. Original-code copying intentionally retains original bytes, including controls removed from display; the clipboard tests use an injected function, never the OS clipboard.
 
@@ -52,7 +54,7 @@ Only unit suites and packaging/dependency checks were run; no model requests, in
 
 ## Remaining release risks
 
-1. **Choose a license and approve ownership/name/metadata.** See `RELEASE_CHECKLIST.md`; the package is not yet an open-source release.
+1. **License and metadata (historical).** These decisions were outstanding at the time of the audit.
 2. **Run CI.** The configured Node 22.19/24/26 and macOS/Linux/Windows matrix has not been executed remotely. Local results cover only the environment above.
 3. **Perform real-terminal and clipboard checks.** Font/grapheme behavior, regular/fullscreen interaction and OS clipboard availability are not established by headless tests.
 4. **Private Pi interfaces remain a compatibility risk.** Shape checks cannot detect every semantic change. Retest before supporting another Pi release.
